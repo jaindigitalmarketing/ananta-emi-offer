@@ -1,0 +1,103 @@
+/* Ananta EMI offer landing page — offer-specific layer.
+   Uses the same tokens as ananta.css (gold, champagne, midnight, serif/sans). */
+
+/* ---- Hero offer badge ---- */
+.offer-flag{display:inline-flex;align-items:center;gap:12px;padding:9px 18px;margin-bottom:20px;border:1px solid #e3c27e73;border-radius:999px;background:#0c1020a6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 10px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--champagne-soft);text-shadow:none}
+.offer-flag .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 #f0b56a99;animation:offer-pulse 2.4s var(--ease) infinite}
+@keyframes offer-pulse{0%{box-shadow:0 0 0 0 #f0b56a99}70%{box-shadow:0 0 0 9px #f0b56a00}100%{box-shadow:0 0 0 0 #f0b56a00}}
+.hero-caption h1 .emi-figure{white-space:nowrap}
+.hero-offer-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px;font:500 11px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#ffffffd6}
+.hero-offer-line span{display:inline-flex;align-items:center;gap:18px}
+.hero-offer-line span::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--amber);opacity:.9}
+.hero-offer-line span:last-child::after{display:none}
+
+/* ---- Offer section ---- */
+.offer-section{position:relative;isolation:isolate;color:var(--on-dark);background:linear-gradient(180deg,#0c1020 0%,#161e3c 46%,#0f1a2f 100%)}
+.offer-section::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--glow-dusk),linear-gradient(90deg,transparent,#f0b56a99 50%,transparent) center bottom/100% 1px no-repeat}
+.offer-section .eyebrow{color:var(--champagne)}
+.offer-section .eyebrow::before{background:linear-gradient(90deg,var(--rose),var(--amber));opacity:1}
+.offer-section h2{color:var(--white)}
+.offer-section .section-aside,.offer-section .body-copy{color:var(--on-dark-muted)}
+
+.offer-headline{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;margin-bottom:56px;padding:44px 48px;border:1px solid #ffffff2b;background:#0c102059;backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+.offer-headline .emi-big .star,.offer-final h2 .star{font-size:.42em;vertical-align:.55em;color:var(--champagne)}
+.offer-headline .emi-big{font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,88px);line-height:1;color:var(--white)}
+.offer-headline .emi-big em{font-style:normal;background:linear-gradient(100deg,#ffd9a8,#fff4e2 48%,#f0b56a 62%,#ffd9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.offer-headline .emi-label{margin-top:14px;font:500 11px/1.8 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--champagne)}
+.offer-headline .emi-note{margin-top:18px;font-size:14px;line-height:1.85;color:var(--on-dark-muted)}
+.offer-headline .offer-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.offer-headline .offer-cta .btn{background:linear-gradient(100deg,#f5dfb3 0%,#e3c27e 55%,#d6a565 100%);border-color:#e3c27e;color:var(--ink)}
+.offer-headline .offer-cta .btn:hover{background:var(--white);border-color:var(--white)}
+.offer-headline .offer-cta .btn-ghost{background:transparent;border-color:#ffffff59;color:var(--white)}
+.offer-headline .offer-cta .btn-ghost:hover{background:#ffffff14;border-color:var(--champagne);color:var(--white)}
+
+.offer-ledger{display:grid;gap:1px;background:#ffffff26;border:1px solid #ffffff26}
+.offer-ledger>div{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:20px 24px;background:#0c10208c}
+.offer-ledger span{font:500 10px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--on-dark-muted)}
+.offer-ledger b{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1;color:var(--white)}
+.offer-ledger b small{font:500 10px/1 var(--sans);letter-spacing:.2em;margin-left:6px;color:var(--champagne)}
+
+.offer-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff26;border:1px solid #ffffff26}
+.offer-points>div{display:flex;flex-direction:column;gap:14px;padding:34px 30px;background:#0c10204d;transition:background .6s var(--ease)}
+.offer-points>div:hover{background:#2a22564d}
+.offer-points h3{color:var(--white);font-size:24px}
+.offer-points p{font-size:14px;line-height:1.85;color:var(--on-dark-muted);margin:0}
+.offer-points .num{font:500 10px/1 var(--sans);letter-spacing:.3em;color:var(--champagne)}
+
+/* ---- EMI calculator ---- */
+.emi-calc{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin-top:56px;border:1px solid var(--line);background:var(--white)}
+.emi-calc-inputs{padding:44px 44px 40px;color:var(--ink)}
+.emi-calc-inputs h3{margin-bottom:8px}
+.emi-calc-inputs .fine{margin-bottom:30px;color:var(--muted)}
+.calc-field{margin-bottom:26px}
+.calc-field .calc-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.calc-field label{font:500 10px/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.calc-field output{font-family:var(--serif);font-size:24px;line-height:1;color:var(--ink)}
+.calc-field input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);outline:none;cursor:pointer}
+.calc-field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(140deg,#f5dfb3,#d6a565);box-shadow:0 2px 10px #b3832d4d;cursor:pointer}
+.calc-field input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(140deg,#f5dfb3,#d6a565);cursor:pointer}
+.calc-scale{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted)}
+.emi-calc-result{display:flex;flex-direction:column;justify-content:center;gap:0;padding:44px;color:var(--on-dark);background:linear-gradient(160deg,#0f1a2f,#1a2443 60%,#2a2256)}
+.emi-kicker{display:flex;align-items:center;gap:14px;margin-bottom:18px;font:500 11px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--champagne)}
+.emi-kicker::before{content:'';width:32px;height:1px;background:linear-gradient(90deg,var(--rose),var(--amber))}
+.emi-out{font-family:var(--serif);font-size:clamp(44px,5vw,64px);line-height:1;color:var(--white)}
+.emi-out small{font:500 11px/1 var(--sans);letter-spacing:.24em;margin-left:10px;color:var(--champagne)}
+.emi-split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:32px;background:#ffffff26;border:1px solid #ffffff26}
+.emi-split>div{display:flex;flex-direction:column;gap:10px;padding:20px 22px;background:#0c102066}
+.emi-split span{font:500 10px/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-muted)}
+.emi-split b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--white)}
+.emi-calc-result .fine{margin-top:26px;color:#b9b6c2}
+.emi-calc-result .btn{margin-top:26px;align-self:flex-start;background:linear-gradient(100deg,#f5dfb3 0%,#e3c27e 55%,#d6a565 100%);border-color:#e3c27e;color:var(--ink)}
+.emi-calc-result .btn:hover{background:var(--white);border-color:var(--white)}
+
+/* ---- Offer strip above the footer ---- */
+.offer-final{padding:72px 0;color:var(--on-dark);background:linear-gradient(120deg,#0f1a2f,#2a2256 55%,#0c1020)}
+.offer-final .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.offer-final h2{color:var(--white);font-size:clamp(32px,3.4vw,50px)}
+.offer-final h2 em{font-style:normal;background:linear-gradient(100deg,#ffd9a8,#fff4e2 48%,#f0b56a 62%,#ffd9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.offer-final p{margin-top:14px;font-size:14px;color:var(--on-dark-muted)}
+.offer-final .btn{background:linear-gradient(100deg,#f5dfb3 0%,#e3c27e 55%,#d6a565 100%);border-color:#e3c27e;color:var(--ink)}
+.offer-final .btn:hover{background:var(--white);border-color:var(--white)}
+
+/* ---- Terms ---- */
+.offer-terms{padding:44px 0;background:var(--sand);border-top:1px solid var(--line)}
+.offer-terms h3{font-size:20px;margin-bottom:16px}
+.offer-terms ul{display:grid;gap:8px;max-width:980px}
+.offer-terms li{position:relative;padding-left:18px;font-size:12px;line-height:1.9;color:var(--muted)}
+.offer-terms li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:1px;background:var(--gold)}
+
+@media (max-width:1000px){
+  .offer-headline{grid-template-columns:1fr;gap:34px;padding:34px 28px}
+  .offer-points{grid-template-columns:1fr}
+  .emi-calc{grid-template-columns:1fr}
+  .emi-calc-inputs,.emi-calc-result{padding:34px 26px}
+}
+@media (max-width:700px){
+  .hero-offer-line{gap:6px 14px;font-size:10px;letter-spacing:.18em}
+  .hero-offer-line span::after{display:none}
+  .hero-offer-line span::after{margin-left:0}
+  .offer-flag{letter-spacing:.2em;padding:8px 14px}
+  .emi-split{grid-template-columns:1fr}
+  .offer-final .container{display:block}
+  .offer-final .btn{margin-top:26px}
+}

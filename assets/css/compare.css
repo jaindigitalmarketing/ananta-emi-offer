@@ -1,0 +1,119 @@
+/* Ananta Standard: a row of detail tabs, then two cards always in view. Left, At Dream Ananta in gold with ticks;
+   right, What you usually get in quiet grey with crosses. Each card has its own photograph, title, line and list.
+   Choosing a detail changes both cards together. Nothing is hidden and there is nothing to switch.
+   Phones: the tabs become a collapsible list and the two cards open right under the chosen point. */
+
+/* ---- the detail tabs */
+.cmp-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(20px,1.9vw,30px) 0 clamp(14px,1.3vw,20px)}
+.cmp-tabs [role="tab"]{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(18px,1.6vw,26px);border:1px solid #c99a4c73;border-radius:999px;background:#fffdf8;color:var(--ink);font:500 clamp(11.5px,.84vw,13px)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
+.cmp-tabs [role="tab"]:hover{border-color:#c99a4c;background:#f6e6c666}
+.cmp-tabs [role="tab"][aria-selected="true"]{background:linear-gradient(100deg,#f5dfb3,#d6a565);border-color:#e3c27e;color:#2a1f0c;box-shadow:0 12px 28px -16px #b3832d}
+.cmp-tabs [role="tab"]:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.cmp-tab-long,.cmp-tab-long-u,.cmp-tab-icon{display:none}
+
+/* ---- the two cards */
+.cmp-board{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.8vw,30px);align-items:stretch}
+.cmp-side{position:relative;display:flex;flex-direction:column;min-width:0;background:#fffdf8;border:1px solid #e3c27e73;box-shadow:0 50px 90px -56px #6b4a1a8c}
+.cmp-side::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:linear-gradient(90deg,#c99a4c,#f5dfb3 35%,#e3c27e 65%,#b3832d)}
+.cmp-side-usual{background:#f6f2ec;border-color:#d9d0c4;box-shadow:0 50px 90px -60px #3f383266}
+.cmp-side-usual::before{background:linear-gradient(90deg,#b8ab9e,#ddd5ca 50%,#b8ab9e)}
+.cmp-side-label{margin:0;padding:clamp(10px,.85vw,13px) clamp(18px,1.8vw,28px) clamp(8px,.7vw,11px);font:500 11px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep)}
+.cmp-side-usual .cmp-side-label{color:#8a7f74}
+/* photographs keep their true 16:9 shape; nothing is cropped away */
+.cmp-photo{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e8d6b3}
+.cmp-side-usual .cmp-photo{filter:saturate(.92)}
+.cmp-shot{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.6s var(--ease)}
+.cmp-shot.is-on{opacity:1;transform:none}
+.cmp-zoom{position:absolute;inset:0;z-index:2;padding:0;border:0;background:transparent;cursor:zoom-in}
+.cmp-zoom:focus-visible{outline:3px solid var(--gold-deep);outline-offset:-3px}
+.cmp-text{flex:1 1 auto;padding:clamp(12px,1.1vw,18px) clamp(18px,1.8vw,28px) clamp(14px,1.3vw,20px)}
+.cmp-title{margin:0;font:500 clamp(20px,1.5vw,26px)/1.15 var(--serif);color:var(--ink)}
+.cmp-side-usual .cmp-title{color:#3f3832}
+.cmp-short{margin:5px 0 10px;font-size:clamp(13px,.86vw,15px);line-height:1.5;color:var(--muted)}
+.cmp-side-usual .cmp-short{color:#7a6f66}
+.cmp-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cmp-points li{display:flex;align-items:flex-start;gap:10px;font-size:clamp(13.5px,.9vw,15.5px);line-height:1.4}
+.cmp-mark{position:relative;flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:.1em;border-radius:50%}
+.cmp-side-ananta .cmp-points li{color:var(--ink);font-weight:500}
+.cmp-side-ananta .cmp-mark{background:linear-gradient(100deg,#f5dfb3,#d6a565);box-shadow:0 0 10px #f0b56a66}
+.cmp-side-ananta .cmp-mark::before{content:'';width:8px;height:4px;margin-top:-2px;border-left:1.7px solid #2a1f0c;border-bottom:1.7px solid #2a1f0c;transform:rotate(-45deg)}
+.cmp-side-usual .cmp-points li{color:#6f655c}
+.cmp-side-usual .cmp-mark{border:1px solid #b8ab9e}
+.cmp-side-usual .cmp-mark::before,.cmp-side-usual .cmp-mark::after{content:'';position:absolute;width:8px;height:1.3px;background:#a3978a}
+.cmp-side-usual .cmp-mark::before{transform:rotate(45deg)}
+.cmp-side-usual .cmp-mark::after{transform:rotate(-45deg)}
+
+/* text changes with one short rise */
+@keyframes cmp-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.is-swapping .cmp-text{animation:cmp-rise .45s var(--ease) both}
+@media (prefers-reduced-motion:reduce){.is-swapping .cmp-text{animation:none}.cmp-shot{transition:opacity .3s linear;transform:none}}
+
+/* the intro keeps its dark ink on this light section */
+.details-section .details-head h2{color:var(--ink)}
+.details-section .details-head .body-copy{color:var(--muted)}
+
+/* ---- desktop: the section stays inside one screen */
+@media (min-width:1001px){
+  .section.details-section{padding-bottom:clamp(28px,2.8vw,44px)}
+  .details-section .details-head .body-copy{max-width:60ch;margin-top:12px}
+}
+
+/* the photo switch is for phones only */
+.spec-mode{display:none}
+
+/* ---- phones and tablets: the switch under the intro, then a collapsible list. An open point shows the photograph
+   for the chosen side, then At Dream Ananta in gold and What you usually get in grey, stacked. */
+@media (max-width:1000px){
+  .spec-mode{display:flex;order:0;width:100%;margin:12px 0 18px;padding:4px;background:#fffdf8;border:1px solid #e3c27e99;border-radius:999px;box-shadow:0 18px 40px -28px #6b4a1a99}
+  .spec-mode-btn{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 6px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:500 10px/1 var(--sans);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;cursor:pointer;transition:background .45s var(--ease),color .45s var(--ease)}
+  .spec-mode-dot{flex:none;width:8px;height:8px;border-radius:50%;border:1px solid currentColor}
+  @media (max-width:360px){.spec-mode-btn{padding:13px 4px;font-size:9.5px;letter-spacing:.04em}}
+  .spec-mode-btn.is-on{color:var(--ink);background:linear-gradient(100deg,#f5dfb3,#d6a565)}
+  .spec-mode-btn.is-on .spec-mode-dot{background:#2a1f0c;border-color:#2a1f0c}
+  .spec-mode-btn[data-mode=usual].is-on{color:#fffdf8;background:linear-gradient(100deg,#6a6058,#3f3832)}
+  .spec-mode-btn[data-mode=usual].is-on .spec-mode-dot{background:#fffdf8;border-color:#fffdf8}
+
+  .cmp-tabs{position:relative;z-index:1;flex-direction:column;flex-wrap:nowrap;gap:0;margin:24px 0 0;padding:4px 0;background:#fffdf8;border:1px solid #e3c27e73;box-shadow:0 50px 90px -56px #6b4a1a8c}
+  .cmp-tabs::before,.cmp-tabs::after{content:'';position:absolute;left:-1px;right:-1px;height:3px;background:linear-gradient(90deg,#c99a4c,#f5dfb3 35%,#e3c27e 65%,#b3832d)}
+  .cmp-tabs::before{top:-1px}
+  .cmp-tabs::after{bottom:-1px}
+  .cmp-tabs [role=tab]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:58px;padding:17px 20px;border:0;border-radius:0;background:none;color:var(--ink);font:500 clamp(20px,5.6vw,25px)/1.15 var(--serif);letter-spacing:0;text-transform:none;text-align:left;box-shadow:none;transition:background .5s var(--ease),color .4s var(--ease)}
+  .cmp-tabs [role=tab]+[role=tab],.cmp-tabs .cmp-board+[role=tab]{border-top:1px solid #c99a4c40}
+  .cmp-tabs [role=tab]:hover{background:none;border-color:#c99a4c40}
+  .cmp-tabs [role=tab][aria-selected=true]{background:none;box-shadow:none;color:var(--ink)}
+  .cmp-tabs [role=tab].is-open{background:linear-gradient(90deg,#f6e6c699,#f6e6c600 85%);color:var(--gold-deep)}
+  .mode-usual .cmp-tabs [role=tab].is-open{background:linear-gradient(90deg,#ebe6df99,#ebe6df00 85%);color:#3f3832}
+  .cmp-tab-short{display:none}
+  .cmp-tab-long{display:block}
+  .cmp-tab-icon{position:relative;display:block;width:34px;height:34px;border:1px solid #c99a4c99;border-radius:50%;color:var(--gold-deep);transition:transform .5s var(--ease),background .4s var(--ease),border-color .4s var(--ease)}
+  .cmp-tab-icon::before,.cmp-tab-icon::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:currentColor;border-radius:1px}
+  .cmp-tab-icon::after{transform:rotate(90deg)}
+  .cmp-tabs [role=tab].is-open .cmp-tab-icon{transform:rotate(45deg);background:linear-gradient(100deg,#f5dfb3,#d6a565);border-color:#e3c27e;color:var(--ink)}
+  .mode-usual .cmp-tabs [role=tab].is-open .cmp-tab-icon{background:linear-gradient(100deg,#d9d2c9,#a69a8d);border-color:#a69a8d}
+
+  /* the open point: photograph (one side at a time), then the two blocks */
+  .cmp-board{display:flex;flex-direction:column;padding:4px 20px 18px;background:linear-gradient(180deg,#f6e6c64d,#f6e6c600 40%)}
+  .mode-usual .cmp-board{background:linear-gradient(180deg,#ebe6df66,#ebe6df00 40%)}
+  .cmp-side{display:contents}
+  .cmp-side::before{content:none}
+  .cmp-side-label{display:none}
+  .cmp-photo{order:1;width:100%;aspect-ratio:16/9;margin:0 0 14px;box-shadow:0 18px 30px -22px #6b4a1a99}
+  .cmp-side-usual .cmp-photo{display:none;filter:none}
+  .mode-usual .cmp-side-ananta .cmp-photo{display:none}
+  .mode-usual .cmp-side-usual .cmp-photo{display:block}
+  .cmp-text{padding:14px 16px 16px}
+  .cmp-text::before{display:block;margin-bottom:9px;font:500 10.5px/1.35 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+  .cmp-side-ananta .cmp-text{order:2;background:linear-gradient(180deg,#f6e6c680,#f6e6c61a);border-top:2px solid #e3c27e}
+  .cmp-side-ananta .cmp-text::before{content:'At Dream Ananta';color:var(--gold-deep)}
+  .cmp-side-usual .cmp-text{order:3;margin-top:10px;background:linear-gradient(180deg,#ebe6df99,#ebe6df1a);border-top:2px solid #c9c0b5}
+  .cmp-side-usual .cmp-text::before{content:'What you usually get';color:#8a7f74}
+  .cmp-title{display:none}
+  .mode-usual .cmp-side-usual .cmp-title{display:block;margin:0 0 6px;font-size:18px;color:#3f3832}
+  .cmp-short{display:block;margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--muted)}
+  /* each side owns the open point: Dream Ananta shows only its block, Conventional only its own */
+  .cmp-side-usual .cmp-text{display:none;margin-top:0}
+  .mode-usual .cmp-side-usual .cmp-text{display:block}
+  .mode-usual .cmp-side-ananta .cmp-text{display:none}
+  .cmp-points{gap:7px}
+  .cmp-points li{font-size:14.5px}
+}
